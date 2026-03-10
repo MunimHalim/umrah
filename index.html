@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Istiqamah Travel & Tours</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:       #1a7a7a;
+    --teal-dark:  #0f5454;
+    --teal-light: #2aaaa8;
+    --orange:     #e84c1e;
+    --gold:       #f0a500;
+    --cream:      #f7f5f0;
+    --ink:        #1a1a1a;
+    --muted:      #6b7280;
+    --border:     #e5e0d8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top:0; z-index:100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo-wrap { display:flex; align-items:center; gap:12px; }
+  .logo-wrap img { height:44px; width:44px; object-fit:contain; }
+  .logo-text { line-height:1.15; }
+  .logo-text .en { font-family:'Playfair Display',serif; font-size:15px; font-weight:600; color:var(--teal-dark); }
+  .logo-text .sub { font-size:10px; color:var(--muted); letter-spacing:.06em; }
+
+  nav ul { list-style:none; display:flex; gap:30px; }
+  nav ul li a {
+    font-size:13.5px; font-weight:500; color:var(--muted);
+    text-decoration:none; transition:.2s;
+  }
+  nav ul li a:hover { color:var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color:#fff !important;
+    padding:9px 20px;
+    border-radius:6px;
+    font-size:13px !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background:var(--teal-dark) !important; color:#fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 78vh;
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 55%, var(--teal-light) 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 20px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(240,165,0,.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(232,76,30,.1) 0%, transparent 50%);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items:center; gap:6px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+    font-size: 12px; font-weight:500; letter-spacing:.06em;
+    padding: 6px 16px; border-radius:20px;
+    margin-bottom: 24px;
+    position:relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    max-width: 680px;
+    position: relative;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    margin-top: 18px;
+    color: rgba(255,255,255,.72);
+    font-size: 16px; font-weight:300;
+    max-width: 460px;
+    line-height: 1.7;
+    position:relative;
+  }
+
+  /* Search bar */
+  .search-bar {
+    margin-top: 42px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex; align-items: center;
+    padding: 8px 8px 8px 20px;
+    gap: 8px;
+    width: 100%; max-width: 600px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    position: relative;
+  }
+
+  .search-bar input {
+    flex:1; border:none; outline:none;
+    font-family:'DM Sans',sans-serif;
+    font-size:15px; color:var(--ink);
+    background:transparent;
+  }
+  .search-bar input::placeholder { color:#b0aaa0; }
+  .search-btn {
+    background: var(--teal);
+    color:#fff; border:none; cursor:pointer;
+    padding:12px 24px; border-radius:8px;
+    font-family:'DM Sans',sans-serif;
+    font-size:14px; font-weight:500;
+    transition: background .2s;
+    white-space:nowrap;
+  }
+  .search-btn:hover { background:var(--teal-dark); }
+
+  .hero-stats {
+    margin-top:36px;
+    display:flex; gap:40px;
+    position:relative;
+  }
+  .stat { text-align:center; }
+  .stat .num { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#fff; }
+  .stat .lbl { font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.06em; margin-top:2px; }
+
+  /* ── CATEGORIES ── */
+  section { padding: 70px 5%; }
+  .section-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:36px; }
+  .section-head h2 { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; }
+  .section-head a { font-size:13px; color:var(--teal); text-decoration:none; font-weight:500; }
+  .section-head a:hover { text-decoration:underline; }
+
+  .categories { display:flex; gap:14px; flex-wrap:wrap; }
+  .cat-pill {
+    padding:10px 20px;
+    border-radius:30px;
+    border: 1.5px solid var(--border);
+    font-size:13.5px; font-weight:500;
+    cursor:pointer; transition:.2s;
+    background:#fff;
+  }
+  .cat-pill:hover, .cat-pill.active {
+    background:var(--teal); color:#fff; border-color:var(--teal);
+  }
+
+  /* ── TOUR CARDS ── */
+  .tours-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:24px;
+  }
+
+  .tour-card {
+    background:#fff; border-radius:14px;
+    overflow:hidden; border:1px solid var(--border);
+    transition: transform .25s, box-shadow .25s;
+    cursor:pointer;
+  }
+  .tour-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.1); }
+
+  .card-img {
+    position:relative; height:200px; overflow:hidden;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-light));
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .card-img .dest-label {
+    font-family:'Playfair Display',serif;
+    font-size:26px; color:rgba(255,255,255,.3);
+    font-weight:700;
+  }
+
+  /* unique gradient per card */
+  .card-img.mecca { background: linear-gradient(135deg,#0f5454,#1a7a7a); }
+  .card-img.medina { background: linear-gradient(135deg,#1a5454,#2aaaa8); }
+  .card-img.istanbul { background: linear-gradient(135deg,#0f3a54,#1a6e7a); }
+  .card-img.cairo { background: linear-gradient(135deg,#7a4a0f,#c8820a); }
+  .card-img.jordan { background: linear-gradient(135deg,#5a0f1a,#a82a2a); }
+  .card-img.dubai { background: linear-gradient(135deg,#1a1a5a,#2a2a9a); }
+
+  .card-emoji { font-size:56px; opacity:.55; }
+
+  .card-badge {
+    position:absolute; top:14px; left:14px;
+    background:var(--gold); color:#fff;
+    font-size:11px; font-weight:600; letter-spacing:.04em;
+    padding:4px 10px; border-radius:4px;
+  }
+  .card-fav {
+    position:absolute; top:12px; right:14px;
+    background:rgba(255,255,255,.9);
+    border:none; cursor:pointer;
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; transition:.2s;
+  }
+  .card-fav:hover { background:#fff; transform:scale(1.1); }
+
+  .card-body { padding:18px 18px 20px; }
+  .card-tag { font-size:11px; color:var(--teal); font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .card-title { font-family:'Playfair Display',serif; font-size:16.5px; font-weight:600; margin:6px 0 8px; line-height:1.35; }
+  .card-meta { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); margin-bottom:14px; }
+  .card-meta .dot { width:3px; height:3px; background:var(--border); border-radius:50%; }
+
+  .card-rating {
+    display:flex; align-items:center; gap:4px;
+    font-size:12.5px; font-weight:500;
+  }
+  .stars { color:var(--gold); font-size:12px; }
+  .card-rating .count { color:var(--muted); font-weight:400; }
+
+  .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+  .price .from { font-size:11px; color:var(--muted); }
+  .price .amount { font-size:20px; font-weight:600; font-family:'Playfair Display',serif; color:var(--teal-dark); }
+  .price .per { font-size:11px; color:var(--muted); }
+
+  .book-btn {
+    background:var(--teal);
+    color:#fff; border:none; cursor:pointer;
+    padding:9px 18px; border-radius:7px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px; font-weight:500;
+    transition:.2s;
+  }
+  .book-btn:hover { background:var(--teal-dark); }
+
+  /* ── DESTINATIONS ── */
+  .destinations-grid {
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap:14px;
+  }
+
+  .dest-card {
+    border-radius:12px; overflow:hidden;
+    position:relative; cursor:pointer;
+    display:flex; align-items:flex-end;
+    padding:20px;
+    transition:.3s;
+  }
+  .dest-card:hover { transform:scale(1.02); }
+  .dest-card.large { grid-row: span 2; }
+
+  .dest-card::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 60%);
+    z-index:1;
+  }
+
+  .dest-card .bg { position:absolute; inset:0; z-index:0; }
+  .dest-card.makkah .bg { background: linear-gradient(160deg, #0f5454 0%, #1a7a7a 50%, #2aaaa8 100%); }
+  .dest-card.madinah .bg { background: linear-gradient(160deg, #1a6060 0%, #2a9090 100%); }
+  .dest-card.istanbul .bg { background: linear-gradient(160deg, #0d3a5c 0%, #1a6080 100%); }
+  .dest-card.cairo .bg { background: linear-gradient(160deg, #7a500f 0%, #c8920a 100%); }
+  .dest-card.amman .bg { background: linear-gradient(160deg, #5c2020 0%, #a83030 100%); }
+
+  .dest-emoji-bg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:90px; opacity:.18; z-index:0; }
+
+  .dest-info { position:relative; z-index:2; }
+  .dest-info h3 { font-family:'Playfair Display',serif; font-size:20px; color:#fff; font-weight:700; }
+  .dest-info span { font-size:12px; color:rgba(255,255,255,.7); }
+
+  /* ── WHY US ── */
+  .why-section { background:#fff; }
+  .why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:30px; }
+  .why-card { text-align:center; padding:30px 20px; }
+  .why-icon { width:56px; height:56px; border-radius:14px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 16px; }
+  .why-card h3 { font-family:'Playfair Display',serif; font-size:16px; font-weight:600; margin-bottom:8px; }
+  .why-card p { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .testi-card {
+    background:#fff; border-radius:12px; padding:24px;
+    border:1px solid var(--border);
+  }
+  .testi-top { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .avatar { width:42px; height:42px; border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:15px; }
+  .testi-name { font-weight:500; font-size:14px; }
+  .testi-date { font-size:11.5px; color:var(--muted); }
+  .testi-text { font-size:13.5px; color:#555; line-height:1.7; }
+  .testi-stars { color:var(--gold); font-size:13px; margin-bottom:10px; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    padding:70px 5%;
+    text-align:center;
+    color:#fff;
+    position:relative; overflow:hidden;
+  }
+  .cta-banner::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 80% 50%, rgba(240,165,0,.15) 0%, transparent 60%);
+  }
+  .cta-banner h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:700; position:relative; }
+  .cta-banner p { margin:16px auto 32px; max-width:460px; opacity:.8; font-size:15px; line-height:1.7; position:relative; }
+  .cta-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; }
+  .btn-white { background:#fff; color:var(--teal-dark); border:none; cursor:pointer; padding:14px 32px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; transition:.2s; }
+  .btn-white:hover { background:var(--cream); }
+  .btn-outline { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.5); cursor:pointer; padding:14px 32px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; transition:.2s; }
+  .btn-outline:hover { border-color:#fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.6);
+    padding: 50px 5% 30px;
+  }
+  .footer-top { display:flex; gap:50px; flex-wrap:wrap; margin-bottom:40px; }
+  .footer-brand { flex:1; min-width:220px; }
+  .footer-brand .logo-en { font-family:'Playfair Display',serif; font-size:16px; color:#fff; font-weight:700; }
+  .footer-brand p { margin-top:12px; font-size:13px; line-height:1.7; }
+  .footer-brand .kpl { margin-top:10px; font-size:11px; color:var(--gold); font-weight:600; letter-spacing:.06em; }
+  .footer-col h4 { color:#fff; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:9px; }
+  .footer-col ul li a { color:rgba(255,255,255,.5); text-decoration:none; font-size:13px; transition:.2s; }
+  .footer-col ul li a:hover { color:#fff; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:12px; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px) {
+    nav ul { display:none; }
+    .destinations-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .dest-card.large { grid-row:span 1; }
+    .hero-stats { gap:24px; }
+    .footer-top { flex-direction:column; gap:30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <svg width="44" height="44" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#1a7a7a"/>
+      <text x="50" y="58" font-size="18" text-anchor="middle" fill="white" font-family="serif" font-weight="bold">استقامة</text>
+    </svg>
+    <div class="logo-text">
+      <div class="en">Istiqamah</div>
+      <div class="sub">Travel & Tours Sdn. Bhd.</div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#">Tours</a></li>
+    <li><a href="#">Umrah</a></li>
+    <li><a href="#">Hajj</a></li>
+    <li><a href="#">Destinations</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ KPL/LN 8223 Licensed Travel Agency</div>
+  <h1>Discover the World,<br><span>Guided with Purpose</span></h1>
+  <p>Thoughtfully curated tours and spiritual journeys for those who seek meaning in every mile.</p>
+  <div class="search-bar">
+    <svg width="18" height="18" fill="none" stroke="#b0aaa0" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search destinations, tours, or experiences…">
+    <button class="search-btn">Search</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">2,400+</div><div class="lbl">Happy Pilgrims</div></div>
+    <div class="stat"><div class="num">18+</div><div class="lbl">Destinations</div></div>
+    <div class="stat"><div class="num">12</div><div class="lbl">Years Trusted</div></div>
+    <div class="stat"><div class="num">4.9★</div><div class="lbl">Avg. Rating</div></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="section-head">
+    <h2>Browse by Category</h2>
+  </div>
+  <div class="categories">
+    <div class="cat-pill active">All Tours</div>
+    <div class="cat-pill">Umrah Packages</div>
+    <div class="cat-pill">Hajj Packages</div>
+    <div class="cat-pill">Islamic Heritage</div>
+    <div class="cat-pill">Family Tours</div>
+    <div class="cat-pill">Honeymoon</div>
+    <div class="cat-pill">Cultural Trips</div>
+    <div class="cat-pill">Adventure</div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section style="padding-top:10px;">
+  <div class="section-head">
+    <h2>Featured Packages</h2>
+    <a href="#">View all packages →</a>
+  </div>
+  <div class="tours-grid">
+
+    <div class="tour-card">
+      <div class="card-img mecca">
+        <div class="card-emoji">🕋</div>
+        <span class="card-badge">⭐ Bestseller</span>
+        <button class="card-fav">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Umrah Package</div>
+        <div class="card-title">Makkah & Madinah Umrah — 14 Days</div>
+        <div class="card-meta">✈ Return Flight <span class="dot"></span> 4★ Hotel <span class="dot"></span> Guide Included</div>
+        <div class="card-rating"><span class="stars">★★★★★</span> 4.9 <span class="count">(312 reviews)</span></div>
+        <div class="card-footer">
+          <div class="price">
+            <div class="from">From</div>
+            <div class="amount">RM 5,800</div>
+            <div class="per">/ person</div>
+          </div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="card-img istanbul">
+        <div class="card-emoji">🕌</div>
+        <span class="card-badge">🔥 Popular</span>
+        <button class="card-fav">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Cultural Tour</div>
+        <div class="card-title">Istanbul — Crossroads of Civilisations</div>
+        <div class="card-meta">✈ Return Flight <span class="dot"></span> 3★ Hotel <span class="dot"></span> 8 Days</div>
+        <div class="card-rating"><span class="stars">★★★★★</span> 4.8 <span class="count">(187 reviews)</span></div>
+        <div class="card-footer">
+          <div class="price">
+            <div class="from">From</div>
+            <div class="amount">RM 3,200</div>
+            <div class="per">/ person</div>
+          </div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="card-img cairo">
+        <div class="card-emoji">🌅</div>
+        <button class="card-fav">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Islamic Heritage</div>
+        <div class="card-title">Cairo, Luxor & The Nile — 10 Days</div>
+        <div class="card-meta">✈ Return Flight <span class="dot"></span> 4★ Hotel <span class="dot"></span> Cruise</div>
+        <div class="card-rating"><span class="stars">★★★★☆</span> 4.7 <span class="count">(95 reviews)</span></div>
+        <div class="card-footer">
+          <div class="price">
+            <div class="from">From</div>
+            <div class="amount">RM 4,100</div>
+            <div class="per">/ person</div>
+          </div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="card-img jordan">
+        <div class="card-emoji">🏛️</div>
+        <span class="card-badge">New 2025</span>
+        <button class="card-fav">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Cultural Tour</div>
+        <div class="card-title">Jordan — Petra, Wadi Rum & Dead Sea</div>
+        <div class="card-meta">✈ Return Flight <span class="dot"></span> 3★ Hotel <span class="dot"></span> 7 Days</div>
+        <div class="card-rating"><span class="stars">★★★★★</span> 4.9 <span class="count">(64 reviews)</span></div>
+        <div class="card-footer">
+          <div class="price">
+            <div class="from">From</div>
+            <div class="amount">RM 3,600</div>
+            <div class="per">/ person</div>
+          </div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="card-img dubai">
+        <div class="card-emoji">🌃</div>
+        <button class="card-fav">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">City Break</div>
+        <div class="card-title">Dubai Luxury Escape — 5 Days</div>
+        <div class="card-meta">✈ Return Flight <span class="dot"></span> 5★ Hotel <span class="dot"></span> Transfers</div>
+        <div class="card-rating"><span class="stars">★★★★☆</span> 4.6 <span class="count">(143 reviews)</span></div>
+        <div class="card-footer">
+          <div class="price">
+            <div class="from">From</div>
+            <div class="amount">RM 2,900</div>
+            <div class="per">/ person</div>
+          </div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="card-img medina">
+        <div class="card-emoji">☪️</div>
+        <span class="card-badge">Premium</span>
+        <button class="card-fav">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Hajj Package</div>
+        <div class="card-title">Full Hajj Package 2025 — 40 Days</div>
+        <div class="card-meta">✈ Return Flight <span class="dot"></span> 5★ Hotel <span class="dot"></span> Full Board</div>
+        <div class="card-rating"><span class="stars">★★★★★</span> 5.0 <span class="count">(28 reviews)</span></div>
+        <div class="card-footer">
+          <div class="price">
+            <div class="from">From</div>
+            <div class="amount">RM 22,500</div>
+            <div class="per">/ person</div>
+          </div>
+          <button class="book-btn">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section style="background:#fff;">
+  <div class="section-head">
+    <h2>Top Destinations</h2>
+    <a href="#">Explore all →</a>
+  </div>
+  <div class="destinations-grid">
+    <div class="dest-card makkah large">
+      <div class="bg"></div>
+      <div class="dest-emoji-bg">🕋</div>
+      <div class="dest-info">
+        <h3>Makkah</h3>
+        <span>24 packages available</span>
+      </div>
+    </div>
+    <div class="dest-card madinah">
+      <div class="bg"></div>
+      <div class="dest-emoji-bg">🕌</div>
+      <div class="dest-info"><h3>Madinah</h3><span>18 packages</span></div>
+    </div>
+    <div class="dest-card istanbul">
+      <div class="bg"></div>
+      <div class="dest-emoji-bg">🌉</div>
+      <div class="dest-info"><h3>Istanbul</h3><span>11 packages</span></div>
+    </div>
+    <div class="dest-card cairo">
+      <div class="bg"></div>
+      <div class="dest-emoji-bg">🏺</div>
+      <div class="dest-info"><h3>Cairo</h3><span>9 packages</span></div>
+    </div>
+    <div class="dest-card amman">
+      <div class="bg"></div>
+      <div class="dest-emoji-bg">🏛️</div>
+      <div class="dest-info"><h3>Amman</h3><span>7 packages</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="section-head">
+    <h2>Why Travel With Us</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏅</div>
+      <h3>Licensed & Trusted</h3>
+      <p>Fully licensed under KPL/LN 8223 — operating for over 12 years.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤲</div>
+      <h3>Spiritual Guidance</h3>
+      <p>Experienced ustaz accompanies every Umrah and Hajj group.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <h3>24/7 Support</h3>
+      <p>We're here before, during, and after your journey.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💳</div>
+      <h3>Easy Instalment</h3>
+      <p>Flexible payment plans — spread the cost, not the experience.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌙</div>
+      <h3>Halal-First</h3>
+      <p>All hotels, meals, and itineraries are fully halal-compliant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-head">
+    <h2>What Our Travellers Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="avatar">AH</div>
+        <div><div class="testi-name">Ahmad Hafizuddin</div><div class="testi-date">Umrah, Jan 2025</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Everything was perfectly arranged — the hotel, the transport, the guides. Our ustaz was incredibly knowledgeable. I will definitely return with Istiqamah for Hajj."</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="avatar" style="background:var(--orange);">FZ</div>
+        <div><div class="testi-name">Fatimah Zahra</div><div class="testi-date">Istanbul Tour, Oct 2024</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The Istanbul trip exceeded every expectation. The guides were warm and attentive, the itinerary was packed yet peaceful. Truly a journey of a lifetime for our family."</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="avatar" style="background:var(--gold);">NR</div>
+        <div><div class="testi-name">Noraini Rashid</div><div class="testi-date">Umrah, Feb 2025</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"As a first-time umrah pilgrim, I was nervous but the team made everything seamless. The spiritual talks each evening were a beautiful bonus. Highly recommended."</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to Begin Your Journey?</h2>
+  <p>Speak with our travel consultants today and let us craft the perfect itinerary for you.</p>
+  <div class="cta-actions">
+    <button class="btn-white">Browse All Packages</button>
+    <button class="btn-outline">Contact Us</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-en">Istiqamah Travel & Tours Sdn. Bhd.</div>
+      <p>Thoughtfully curated travel experiences rooted in purpose, faith, and discovery.</p>
+      <div class="kpl">KPL/LN 8223</div>
+    </div>
+    <div class="footer-col">
+      <h4>Packages</h4>
+      <ul>
+        <li><a href="#">Umrah Packages</a></li>
+        <li><a href="#">Hajj 2025</a></li>
+        <li><a href="#">Islamic Heritage</a></li>
+        <li><a href="#">Family Tours</a></li>
+        <li><a href="#">City Breaks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#">Makkah & Madinah</a></li>
+        <li><a href="#">Istanbul</a></li>
+        <li><a href="#">Cairo & Luxor</a></li>
+        <li><a href="#">Jordan</a></li>
+        <li><a href="#">Dubai</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Istiqamah Travel & Tours Sdn. Bhd. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  // Category pill interaction
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Favourite toggle
+  document.querySelectorAll('.card-fav').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#e84c1e' : '';
+    });
+  });
+</script>
+</body>
+</html>
